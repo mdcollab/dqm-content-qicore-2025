@@ -2546,7 +2546,7 @@
       }
     } ],
     "stratifier": [ {
-      "id": "Stratification_1_1",
+      "id": "71e018e5-edfd-47f2-aa52-fce7cf916904",
       "extension": [ {
         "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
         "valueCodeableConcept": {
@@ -2585,11 +2585,6 @@
         }
       } ],
       "description": "Report a total rate, and each of the following age strata: Stratum 1: Patients age 42-51 by the end of the measurement period",
-      "code": {
-        "coding": [ {
-          "code": "71e018e5-edfd-47f2-aa52-fce7cf916904"
-        } ]
-      },
       "component": [ {
         "id": "Stratification_1_1_component",
         "criteria": {
@@ -2598,7 +2593,7 @@
         }
       } ]
     }, {
-      "id": "Stratification_1_2",
+      "id": "19463c73-e334-481d-88bd-6b7ba8895337",
       "extension": [ {
         "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
         "valueCodeableConcept": {
@@ -2637,11 +2632,6 @@
         }
       } ],
       "description": "Stratum 2: Patients age 52-74 by the end of the measurement period",
-      "code": {
-        "coding": [ {
-          "code": "19463c73-e334-481d-88bd-6b7ba8895337"
-        } ]
-      },
       "component": [ {
         "id": "Stratification_1_2_component",
         "criteria": {
