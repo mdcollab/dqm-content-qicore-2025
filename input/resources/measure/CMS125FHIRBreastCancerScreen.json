@@ -2585,10 +2585,18 @@
         }
       } ],
       "description": "Report a total rate, and each of the following age strata: Stratum 1: Patients age 42-51 by the end of the measurement period",
-      "criteria": {
-        "language": "text/cql-identifier",
-        "expression": "Stratification 1"
-      }
+      "code": {
+        "coding": [ {
+          "code": "71e018e5-edfd-47f2-aa52-fce7cf916904"
+        } ]
+      },
+      "component": [ {
+        "id": "Stratification_1_1_component",
+        "criteria": {
+          "language": "text/cql-identifier",
+          "expression": "Stratification 1"
+        }
+      } ]
     }, {
       "id": "Stratification_1_2",
       "extension": [ {
@@ -2629,10 +2637,18 @@
         }
       } ],
       "description": "Stratum 2: Patients age 52-74 by the end of the measurement period",
-      "criteria": {
-        "language": "text/cql-identifier",
-        "expression": "Stratification 2"
-      }
+      "code": {
+        "coding": [ {
+          "code": "19463c73-e334-481d-88bd-6b7ba8895337"
+        } ]
+      },
+      "component": [ {
+        "id": "Stratification_1_2_component",
+        "criteria": {
+          "language": "text/cql-identifier",
+          "expression": "Stratification 2"
+        }
+      } ]
     } ]
   } ],
   "supplementalData": [ {
