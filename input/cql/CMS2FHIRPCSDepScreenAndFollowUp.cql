@@ -74,7 +74,7 @@ define "Follow Up Intervention for Positive Adolescent Depression Screening":
   ( ( [MedicationRequest: "Adolescent Depression Medications"] AdolescentMed
         with "Qualifying Encounter During Measurement Period" QualifyingEncounter
           such that "Most Recent Adolescent Depression Screening".effective.toInterval ( ) starts 14 days or less on or before day of start of QualifyingEncounter.period
-            and AdolescentMed.medicationRequestPeriod ( ).toInterval ( ) overlaps after day of QualifyingEncounter.period
+            and "Medication Active Period"(AdolescentMed) overlaps after day of QualifyingEncounter.period
             and "Most Recent Adolescent Depression Screening".value ~ "Depression screening positive (finding)"
             and AdolescentMed.status in { 'active', 'completed' }
             and AdolescentMed.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
@@ -91,7 +91,7 @@ define "Follow Up Intervention for Positive Adult Depression Screening":
   ( ( [MedicationRequest: "Adult Depression Medications"] AdultMed
         with "Qualifying Encounter During Measurement Period" QualifyingEncounter
           such that "Most Recent Adult Depression Screening".effective.toInterval ( ) starts 14 days or less on or before day of start of QualifyingEncounter.period
-            and AdultMed.medicationRequestPeriod ( ).toInterval ( ) overlaps after day of QualifyingEncounter.period
+            and "Medication Active Period"(AdultMed) overlaps after day of QualifyingEncounter.period
             and "Most Recent Adult Depression Screening".value ~ "Depression screening positive (finding)"
             and AdultMed.status in { 'active', 'completed' }
             and AdultMed.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
@@ -169,8 +169,11 @@ define "Most Recent Adolescent Depression Screening Positive and Follow Up Provi
       and LastAdolescentScreen.value ~ "Depression screening positive (finding)"
       and ( start of FollowUpPositiveAdolescentScreen.performed.toInterval ( ) during QualifyingEncounter.period
           or FollowUpPositiveAdolescentScreen.authoredOn 2 days or less on or after day of end of QualifyingEncounter.period
+          or FollowUpPositiveAdolescentScreen is MedicationRequest
       )
-      and ( Coalesce(start of FollowUpPositiveAdolescentScreen.performed.toInterval(), FollowUpPositiveAdolescentScreen.authoredOn) during day of "Measurement Period" )
+      and ( FollowUpPositiveAdolescentScreen is MedicationRequest
+          or Coalesce(start of FollowUpPositiveAdolescentScreen.performed.toInterval(), FollowUpPositiveAdolescentScreen.authoredOn) during day of "Measurement Period"
+      )
 
 define "Most Recent Adult Depression Screening":
   Last([ObservationScreeningAssessment: "Adult depression screening assessment"] AdultDepressionScreening
@@ -190,8 +193,11 @@ define "Most Recent Adult Depression Screening Positive and Follow Up Provided":
       and LastAdultScreen.value ~ "Depression screening positive (finding)"
       and ( start of FollowUpPositiveAdultScreen.performed.toInterval ( ) during QualifyingEncounter.period
           or FollowUpPositiveAdultScreen.authoredOn 2 days or less on or after day of end of QualifyingEncounter.period
+          or FollowUpPositiveAdultScreen is MedicationRequest
       )
-      and ( Coalesce(start of FollowUpPositiveAdultScreen.performed.toInterval(), FollowUpPositiveAdultScreen.authoredOn) during day of "Measurement Period" )
+      and ( FollowUpPositiveAdultScreen is MedicationRequest
+          or Coalesce(start of FollowUpPositiveAdultScreen.performed.toInterval(), FollowUpPositiveAdultScreen.authoredOn) during day of "Measurement Period"
+      )
 
 define "Patient Age 12 to 16 Years at Start of Measurement Period":
   AgeInYearsAt(date from start of "Measurement Period") in Interval[12, 16]
@@ -223,3 +229,13 @@ define "SDE Race":
 
 define "SDE Sex":
   SDE."SDE Sex"
+
+define function "Medication Active Period"(Med MedicationRequest):
+  Med M
+    let
+      boundsPeriod: (singleton from M.dosageInstruction).timing.repeat.bounds as Interval<DateTime>,
+      startDate: Coalesce(date from start of boundsPeriod, date from M.authoredOn)
+    return Coalesce(
+      M.medicationRequestPeriod(),
+      if startDate is not null then Interval[startDate, date from end of boundsPeriod] else null
+    )
